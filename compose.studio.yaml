@@ -1,0 +1,22 @@
+# Use with compose.yaml. Both services share loopback for the existing private contract.
+services:
+  console:
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:-8766}:${STUDIO_PORT:-8766}"
+    environment:
+      CHALDEA_ART_ENABLED: "1"
+      CHALDEA_ART_ALLOW_LOCAL: "${CHALDEA_STUDIO_ALLOW_LOCAL:-1}"
+      CHALDEA_ART_STUDIO_URL: "http://127.0.0.1:${STUDIO_PORT:-8766}"
+  studio:
+    extends:
+      file: ../CHALDEAI-Art-Studio/compose.yaml
+      service: studio
+    build: ../CHALDEAI-Art-Studio
+    ports: !reset []
+    extra_hosts: !reset []
+    network_mode: service:console
+    depends_on:
+      console:
+        condition: service_healthy
+volumes:
+  studio-state:

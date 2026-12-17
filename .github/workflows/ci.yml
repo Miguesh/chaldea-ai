@@ -1,0 +1,43 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.11.11"
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked mypy src
+      - run: uv run --locked python -m pytest
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T console python scripts/setup-demo.py
+      - run: docker compose exec -T console python scripts/smoke-quest-demo.py
+      - run: docker compose restart console
+      - run: docker compose up -d --wait
+      - run: |
+          curl --fail --silent http://127.0.0.1:8765/ > /dev/null
+          curl --fail --silent http://127.0.0.1:8765/api/v1/accounts | grep "Synthetic Demo"
+      - if: always()
+        run: docker compose logs console

@@ -1,0 +1,28 @@
+services:
+  console:
+    build: .
+    ports:
+      - "127.0.0.1:${CHALDEA_PORT:-8765}:8765"
+    environment:
+      CHALDEA_DB: /state/chaldea.sqlite3
+      CHALDEA_ATLAS_ROOT: /state/atlas/NA
+      CHALDEA_RECORDINGS: /state/recordings
+      CHALDEA_ART_ENABLED: "${CHALDEA_ART_ENABLED:-0}"
+      CHALDEA_ART_STUDIO_URL: "${CHALDEA_ART_STUDIO_URL:-http://127.0.0.1:8766}"
+      CHALDEA_ART_LEGACY_COUNT: "${CHALDEA_ART_LEGACY_COUNT:-0}"
+      CHALDEA_ART_ALLOW_LOCAL: "${CHALDEA_ART_ALLOW_LOCAL:-0}"
+      CHALDEA_MODEL_PROVIDER: "${CHALDEA_MODEL_PROVIDER:-disabled}"
+      CHALDEA_MODEL_NAME: "${CHALDEA_MODEL_NAME:-qwen3-vl:8b-instruct}"
+      CHALDEA_MODEL_URL: "${CHALDEA_MODEL_URL:-http://host.docker.internal:11434}"
+      CHALDEA_MODEL_API_KEY: "${CHALDEA_MODEL_API_KEY:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - console-state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/api/v1/system', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+volumes:
+  console-state:

@@ -1,0 +1,93 @@
+.site-header nav a { white-space: nowrap; }
+.essence-archive {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 82rem);
+  margin: 0 auto;
+  padding-block: clamp(2.4rem, 7vw, 5.5rem) 5rem;
+}
+.archive-heading, .dossier-links, .archive-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.2rem;
+}
+.archive-heading {
+  align-items: end;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid #6c759250;
+  margin-bottom: 1.5rem;
+}
+.archive-heading h1, .essence-dossier-intro h1 {
+  font-size: clamp(2.85rem, 7vw, 6rem);
+  line-height: .91;
+  overflow-wrap: anywhere;
+  margin: .45rem 0 0;
+  text-wrap: balance;
+}
+.archive-filters { margin-block: 1.25rem .8rem; }
+.essence-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: clamp(.65rem, 1.7vw, 1.3rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+}
+.essence-tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  color: var(--text);
+  text-decoration: none;
+  background: #151d2e;
+  border: 1px solid #6b779452;
+}
+.essence-tile:hover, .essence-tile:focus-visible { border-color: var(--quartz); }
+.essence-tile-copy { display: grid; align-content: start; gap: .4rem; padding: .75rem .9rem 1rem; }
+.essence-tile-copy strong { line-height: 1.25; overflow-wrap: anywhere; }
+.essence-tile-copy small, .essence-metadata { color: #c4cadd; }
+.essence-art { display: grid; place-items: center; min-width: 0; }
+.essence-art-thumbnail { aspect-ratio: 1; background: radial-gradient(ellipse, #25344b, #151a26 78%); }
+.essence-art img { display: block; width: 100%; max-height: 100%; object-fit: contain; }
+.essence-art-thumbnail img { height: 100%; }
+.art-fallback { display: grid; place-items: center; text-align: center; gap: .5rem; padding: 1rem; }
+.art-fallback .icon { color: var(--mana); width: 2.2rem; height: 2.2rem; }
+.archive-pagination { justify-content: center; margin-top: 2rem; }
+.essence-dossier-intro .scene-kicker { position: static; color: #d6dcef; }
+.essence-metadata { display: flex; flex-wrap: wrap; gap: .65rem 1.05rem; margin-block: 1.1rem; }
+.essence-dossier-intro .secondary { margin-top: .8rem; }
+.essence-dossier-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.essence-dossier-sections :is(h2, h3) { margin-block: 0 .6rem; }
+.essence-dossier-sections .stat-grid { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+.effect-list { list-style: none; padding: 0; }
+.effect-list li + li { border-top: 1px solid #a0b7db40; padding-top: 1rem; }
+.effect-list p, .essence-lore p { white-space: pre-line; }
+.essence-lore { grid-column: 1 / -1; }
+.owned-dossier { margin: 1.5rem auto; width: min(92%, 74rem); }
+.essence-archive .owned-dossier { width: 100%; }
+.owned-dossier .detail-tabs { flex-wrap: wrap; margin-top: 1rem; }
+.owned-dossier .source-list li { display: block; }
+.owned-dossier .source-list li span { display: flex; justify-content: space-between; gap: 1rem; }
+.owned-dossier .source-list small { display: block; overflow-wrap: anywhere; }
+.owned-list.grid :is(.owned-servant-card, .owned-essence-card) .heraldry { aspect-ratio: 1; }
+.owned-list .heraldry img { object-fit: contain; }
+.owned-list .class-line .servant-class-icon { width: 1.1rem; height: 1.1rem; vertical-align: middle; }
+.owned-list.grid .owned-servant-card .heraldry { aspect-ratio: 5 / 6; }
+.limit-markers { color: var(--quartz); letter-spacing: .1rem; }
+.owned-hero-state { color: var(--scene-accent); font-weight: 700; margin-block: .6rem; }
+.owned-list.grid .owned-row { overflow: hidden; }
+.site-header .account-select > select { min-width: 0; max-width: min(14vw, 11rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .essence-tile { transition: border-color 160ms ease, background 160ms ease; }
+  .essence-tile:hover { background: #222e46; }
+}
+@media (max-width: 760px) {
+  .page-heading { flex-wrap: wrap; justify-content: start; }
+  .page-heading > div:first-child { flex-basis: 100%; }
+  .site-header nav { overflow-x: auto; justify-content: start; }
+  .site-header nav a { flex: 1 0 auto; }
+  .site-header .account-select > select { max-width: 34vw; }
+}
+@media (max-width: 420px) {
+  .essence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .essence-tile-copy { padding-inline: .65rem; }
+}
